@@ -8,9 +8,13 @@ This script was created to provide a easy way to tell if a computer was booted f
 
 Runs the Secure Boot check. By default only the UEFI check is performed.
 
+![](https://github.com/diablolot53/uefi-checkscript/blob/master/Documentation/Images/SecureBootWindow.PNG)
+
 **-Debug**
 
 Displays the debug window with the status of both checks. This is not recommend for use in a task sequence, but can be helpful for diagnostic tasks from the desktop.
+
+![](https://github.com/diablolot53/uefi-checkscript/blob/master/Documentation/Images/DebugWindow.PNG)
 
 # Requirements
 The script requires the following packages to be added to Windows PE:
