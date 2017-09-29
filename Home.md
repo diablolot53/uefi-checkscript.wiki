@@ -47,3 +47,18 @@ Since this script will be executed prior to the hard disk being formatted, it's 
 4. Unmount the boot image
 
 `dism /Unmount-Image /MountDir:C:\mount /Commit`
+
+5. Update the distribution points with the modified image
+
+## Add UEFI Check to Task Sequence
+
+1. Add new Run Command Line step prior to the hard disk format
+
+2. In the command line section add the following line:
+
+`powershell.exe -ExecutionPolicy Bypass -Command "X:\Scripts\uefi-checkpoint.ps1"`
+
+Use the following line to enable the Secure Boot check:
+
+`powershell.exe -ExecutionPolicy Bypass -Command "X:\Scripts\uefi-checkpoint.ps1 -SecureBoot"`
+ 
