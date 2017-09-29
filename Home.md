@@ -28,3 +28,22 @@ The following link from to TechNet explains how to install the additional packag
 If running from the Windows Desktop, no additional packages are required.
 
 # SCCM Task Sequence Example
+The following example details the steps required to integrate the script into an SCCM Task Sequence to verify that the computer was booted from UEFI and Secure Boot is enabled. 
+
+## Add Script to Boot Image
+Since this script will be executed prior to the hard disk being formatted, it's best to add the script directly to the boot image instead of running it from a package. This is done because SCCM will attempt to cache the package and if the hard drive is unformatted there may not be anyplace where it can download to which can cause the task sequence to fail.
+1. Mount the boot image using DISM
+
+`dism /Mount-Image /ImageFile:E:\Sources\BootImages\boot_1703.wim /Index:1 /MountDir:C:\mount`
+
+2. Create a Scripts folder
+
+`mkdir C:\mount\Scripts`
+
+3. Copy the uefi-checkscript.ps1 into the Scripts folder
+
+`copy uefi-checkscript.ps1 C:\mount\Scripts`
+
+4. Unmount the boot image
+
+`dism /Unmount-Image /MountDir:C:\mount /Commit`
